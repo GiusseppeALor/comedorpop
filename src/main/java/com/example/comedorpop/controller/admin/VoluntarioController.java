@@ -1,7 +1,11 @@
 package com.example.comedorpop.controller.admin;
 
+import com.example.comedorpop.model.Usuario;
 import com.example.comedorpop.model.Voluntario;
 import com.example.comedorpop.service.VoluntarioService;
+
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -49,4 +53,5 @@ public class VoluntarioController {
         voluntarioService.eliminar(id);
         return "redirect:/admin/voluntarios";
     }
+
 }

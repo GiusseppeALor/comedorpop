@@ -7,7 +7,6 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-
 import org.springframework.ui.Model;
 
 @Controller
@@ -40,7 +39,7 @@ public class AuthController {
             return "redirect:/admin/dashboard";
         }
         else if (usuario.getRol() == RolUsuario.VOLUNTARIO) {
-            return "redirect:/voluntario/dashboard";
+            return "redirect:/voluntario/inicio";
         }
         else {
             return "redirect:/beneficiario/dashboard";
@@ -50,6 +49,40 @@ public class AuthController {
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
+        return "redirect:/login";
+    }
+
+    @GetMapping("/registro/admin")
+    public String mostrarRegistroAdmin(Model model) {
+        model.addAttribute("usuario", new Usuario());
+        return "registro-admin";
+    }
+
+    @PostMapping("/registro/admin")
+    public String registrarAdmin(@ModelAttribute Usuario usuario) {
+
+        usuario.setRol(RolUsuario.ADMIN);
+        usuario.setActivo(true);
+
+        usuarioRepository.save(usuario);
+
+        return "redirect:/login";
+    }
+
+    @GetMapping("/registro/voluntario")
+    public String mostrarRegistroVoluntario(Model model) {
+        model.addAttribute("usuario", new Usuario());
+        return "registro-voluntario";
+    }
+
+    @PostMapping("/registro/voluntario")
+    public String registrarVoluntario(@ModelAttribute Usuario usuario) {
+
+        usuario.setRol(RolUsuario.VOLUNTARIO);
+        usuario.setActivo(true);
+
+        usuarioRepository.save(usuario);
+
         return "redirect:/login";
     }
 }

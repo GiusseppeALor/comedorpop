@@ -29,5 +29,5 @@ public class ConfiguracionController {
     public String guardar(@ModelAttribute ComedorConfig config) {
         service.guardar(config);
         return "redirect:/admin/configuracion?success";
-    }
+    }    
 }
