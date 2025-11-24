@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Entrega</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/entregas.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark shadow-sm px-3">
+    <a href="/admin/entregas" class="navbar-brand fw-bold">← Volver</a>
+    <a href="/logout" class="btn btn-danger btn-sm">Salir</a>
+</nav>
+
+<div class="container mt-4">
+    <div class="card form-card shadow mx-auto">
+        <div class="card-body">
+
+            <h2 class="fw-bold mb-4 text-center">Editar Entrega</h2>
+
+            <form method="post" action="/admin/entregas/actualizar" th:object="${entrega}">
+
+                <input type="hidden" name="id" th:value="*{id}">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Beneficiario:</label>
+                    <select name="beneficiario" class="form-control" required>
+                        <option th:each="b : ${beneficiarios}"
+                                th:value="${b.id}"
+                                th:selected="${b.id == entrega.beneficiario.id}"
+                                th:text="${b.nombres + ' ' + b.apellidos}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Ración:</label>
+                    <select name="racion" class="form-control" required>
+                        <option th:each="r : ${raciones}"
+                                th:value="${r.id}"
+                                th:selected="${r.id == entrega.racion.id}"
+                                th:text="${r.nombre}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Fecha:</label>
+                    <input type="date" name="fecha" class="form-control" th:value="*{fecha}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Hora:</label>
+                    <input type="time" name="hora" class="form-control" th:value="*{hora}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Estado:</label>
+                    <select name="estado" class="form-control">
+                        <option value="ENTREGADO" th:selected="${entrega.estado.name() == 'ENTREGADO'}">ENTREGADO</option>
+                        <option value="ANULADO" th:selected="${entrega.estado.name() == 'ANULADO'}">ANULADO</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-main w-100 py-2">Guardar Cambios</button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

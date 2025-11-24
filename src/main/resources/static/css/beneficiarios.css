@@ -1,0 +1,51 @@
+.btn-main {
+    background-color: #D52B1E;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.btn-main:hover {
+    background-color: #b21c18;
+    color: white;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.card {
+    border-radius: 8px;
+}
+
+.badge {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.form-card {
+    max-width: 650px;
+    margin-bottom: 50px;
+    border-radius: 12px;
+}
+
+.btn-main {
+    background-color: #D52B1E;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    font-size: 17px;
+}
+
+.btn-main:hover {
+    background-color: #b21c18;
+}
+
+.form-label {
+    font-size: 15px;
+}
+
+.form-control {
+    border-radius: 6px;
+    padding: 10px;
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entregas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/entregas.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="/admin/dashboard">Comedor Popular - Admin</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdmin">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navAdmin">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/admin/dashboard-general">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/beneficiarios">Beneficiarios</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/raciones">Raciones</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/admin/entregas">Entregas</a></li>
+                <li class="nav-item"><a class="nav-link" href="/logout">Salir</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-4">
+        <h2 class="fw-bold">Registro de Entregas</h2>
+        <a href="/admin/entregas/nuevo" class="btn btn-main">+ Nueva Entrega</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+
+            <table class="table table-hover table-bordered mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Beneficiario</th>
+                        <th>Ración</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="e : ${lista}">
+
+                    <td th:text="${e.beneficiario.nombres + ' ' + e.beneficiario.apellidos}"></td>
+                    <td th:text="${e.racion.nombre}"></td>
+                    <td th:text="${e.fecha}"></td>
+                    <td th:text="${e.hora}"></td>
+
+                    <td>
+
+                        <span class="badge bg-success"
+                              th:if="${e.estado != null and e.estado.name() == 'ENTREGADO'}">
+                            ENTREGADO
+                        </span>
+
+                        <span class="badge bg-danger"
+                              th:if="${e.estado != null and e.estado.name() == 'ANULADO'}">
+                            ANULADO
+                        </span>
+
+                        <span class="badge bg-secondary"
+                              th:if="${e.estado == null}">
+                            SIN ESTADO
+                        </span>
+
+                    </td>
+
+                    <td class="text-center">
+                        <a th:href="@{'/admin/entregas/editar/' + ${e.id}}"
+                           class="btn btn-warning btn-sm">Editar</a>
+
+                        <form th:action="@{'/admin/entregas/eliminar/' + ${e.id}}"
+                              method="post" style="display:inline-block;">
+                            <button class="btn btn-danger btn-sm"
+                                    onclick="return confirm('¿Eliminar entrega?')">
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${lista.size() == 0}">
+                    <td colspan="6" class="text-center p-3 text-muted">
+                        No hay entregas registradas.
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

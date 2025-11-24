@@ -1,0 +1,61 @@
+.info-card,
+.notice-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #eaeaea;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.info-card:hover,
+.notice-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.info-card h4,
+.notice-card h4 {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 8px;
+    color: #333;
+}
+
+.info-list,
+.notice-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-list li,
+.notice-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f2f2f2;
+    font-size: 15px;
+}
+
+.info-list li:last-child,
+.notice-list li:last-child {
+    border-bottom: none;
+}
+
+/* --- ACCESOS RÁPIDOS --- */
+
+.quick-btn {
+    display: block;
+    background: #ffffff;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #eaeaea;
+    font-weight: 600;
+    color: #333;
+    text-decoration: none;
+    transition: all .25s ease;
+}
+
+.quick-btn:hover {
+    background: #f7f7f7;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Ración</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/raciones.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="/admin/raciones">← Volver</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdmin">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="card shadow-sm mx-auto" style="max-width: 650px;">
+        <div class="card-body">
+
+            <h2 class="fw-bold mb-4 text-center">Editar Ración</h2>
+
+            <form method="post" action="/admin/raciones/actualizar" th:object="${racion}">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nombre:</label>
+                    <input type="text" class="form-control" th:field="*{nombre}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Descripción:</label>
+                    <textarea class="form-control" th:field="*{descripcion}" rows="2"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Stock Disponible:</label>
+                    <input type="number" min="0" class="form-control" th:field="*{stock}" required>
+                </div>
+
+                <button class="btn btn-main w-100 py-2" type="submit">Guardar Cambios</button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+.navbar-custom {
+    background-color: #343a40;
+}
+
+.navbar-custom .nav-link {
+    color: white;
+    font-weight: 500;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #D52B1E;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.table th {
+    background-color: #f1f3f4;
+}

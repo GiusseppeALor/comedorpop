@@ -1,0 +1,22 @@
+.btn-main {
+    background-color: #D52B1E;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.btn-main:hover {
+    background-color: #b21c18;
+}
+
+.footer-custom {
+    margin-top: 40px;
+    padding: 15px;
+    text-align: center;
+    background-color: #343a40;
+    color: white;
+}
+
+.card {
+    border-radius: 10px;
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Reportes</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+        <a href="/admin/dashboard" class="navbar-brand fw-bold">Comedor - Admin</a>
+        <a href="/logout" class="btn btn-danger btn-sm">Salir</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">Reportes del Sistema</h2>
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4 mb-3">
+                <h4>Beneficiarios Activos</h4>
+                <p>Lista actualizada de beneficiarios en estado ACTIVO.</p>
+                <a href="/admin/reportes/beneficiarios-activos" class="btn btn-main">Ver Reporte</a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4 mb-3">
+                <h4>Consumo Diario</h4>
+                <p>Total de entregas realizadas por día.</p>
+                <a href="/admin/reportes/consumo-raciones" class="btn btn-main">Ver Reporte</a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4 mb-3">
+                <h4>Reporte Mensual</h4>
+                <p>Total de entregas por mes.</p>
+                <a href="/admin/reportes/mensual" class="btn btn-main">Ver Reporte</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

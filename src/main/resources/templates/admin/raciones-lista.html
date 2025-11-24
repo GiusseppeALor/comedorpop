@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raciones</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/raciones.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="/admin/dashboard">Comedor Popular - Admin</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdmin">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navAdmin">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/admin/dashboard-general">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/beneficiarios">Beneficiarios</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/admin/raciones">Raciones</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/entregas">Entregas</a></li>
+                <li class="nav-item"><a class="nav-link" href="/logout">Salir</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-4">
+        <h2 class="fw-bold">Gestión de Raciones</h2>
+        <a href="/admin/raciones/nuevo" class="btn btn-main">+ Nueva Ración</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+
+            <table class="table table-hover table-bordered mb-0">
+                <thead class="table-dark">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Stock</th> <!-- NUEVO -->
+                    <th class="text-center">Acciones</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="r : ${lista}">
+                    <td th:text="${r.nombre}"></td>
+                    <td th:text="${r.descripcion}"></td>
+                    <td th:text="${r.stock}"></td> <!-- NUEVO -->
+
+                    <td class="text-center">
+                        <a th:href="@{'/admin/raciones/editar/' + ${r.id}}"
+                           class="btn btn-warning btn-sm me-1">Editar</a>
+
+                        <form th:action="@{'/admin/raciones/eliminar/' + ${r.id}}"
+                              method="post" style="display:inline-block;">
+                            <button class="btn btn-danger btn-sm"
+                                    onclick="return confirm('¿Eliminar ración?')">
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${lista.size() == 0}">
+                    <td colspan="4" class="text-center p-3 text-muted">
+                        No hay raciones registradas
+                    </td>
+                </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

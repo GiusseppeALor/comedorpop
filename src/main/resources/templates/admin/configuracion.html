@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Configuración del Comedor</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark shadow-sm px-3">
+    <a href="/admin/dashboard" class="navbar-brand fw-bold">Comedor - Admin</a>
+    <a href="/logout" class="btn btn-danger btn-sm">Salir</a>
+</nav>
+
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">⚙ Configuración del Comedor</h2>
+
+    <form th:action="@{/admin/configuracion/guardar}" th:object="${config}" method="post" class="card p-4 shadow">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre del Comedor</label>
+            <input type="text" class="form-control" th:field="*{nombre}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Dirección</label>
+            <input type="text" class="form-control" th:field="*{direccion}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Responsable</label>
+            <input type="text" class="form-control" th:field="*{responsable}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" class="form-control" th:field="*{telefono}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Capacidad diaria de raciones</label>
+            <input type="number" min="1" class="form-control" th:field="*{capacidadDiaria}">
+        </div>
+
+        <button class="btn btn-main w-100">Guardar configuración</button>
+
+        <div th:if="${param.success}" class="alert alert-success mt-3">
+            Configuración guardada correctamente.
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

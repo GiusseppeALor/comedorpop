@@ -1,0 +1,22 @@
+.form-card {
+    max-width: 650px;
+    border-radius: 10px;
+}
+
+.btn-main {
+    background-color: #D52B1E;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-main:hover {
+    background-color: #b21c18;
+}
+
+.footer-custom {
+    margin-top: 40px;
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}

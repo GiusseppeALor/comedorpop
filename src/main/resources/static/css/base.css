@@ -1,0 +1,28 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Arial', sans-serif;
+}
+
+.header-bg {
+    background: linear-gradient(135deg, #D52B1E, #ffffff);
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.btn-main {
+    background-color: #D52B1E;
+    border: none;
+}
+
+.btn-main:hover {
+    background-color: #b0211a;
+}
+
+footer {
+    background-color: #343a40;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 40px;
+}

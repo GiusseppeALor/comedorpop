@@ -1,0 +1,12 @@
+.btn-main {
+    background-color: #D52B1E;
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 6px;
+}
+
+.btn-main:hover {
+    background-color: #b21c18;
+}
